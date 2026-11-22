@@ -411,3 +411,100 @@ Speed: fixed steps run straight through. An agent stops to “think” before ea
 
 Testing: An automation consistently produces the same output for the same input, making testing simple, similar to Express routes. In contrast, an agent's response may vary each time, complicating testing and debugging.
 
+# Exercise 2: Brain and memory
+
+1. Question: What happened when the context window was 1, and when there was no memory? Explain what the context window length means.
+
+When the context window is set to 1, the agent initially retains all information shared in three messages but forgets the first fact when prompted to respond simply with "OK." Removing memory entirely leads the agent to be unaware of the user's name, treating each message as an independent conversation. The context window controls how many previous exchanges are included in each request to the model, with the memory node effectively reintroducing previous messages to provide context. In a length of 1, only the last exchange is retained; with no memory, no previous messages are included.
+
+2. Question: Why not just set the context window to 1000? Think about what the model has to read on every message, and what that costs.
+
+
+The conversation history is sent to the model with every new message, complicating responses, especially with larger windows like 1000 messages. This practice incurs costs due to token charges, slows down processing, and can exceed the model's maximum context size. A concise history improves efficiency, reduces costs, and often yields better answers.
+
+
+
+# screenshots - Memory 
+<img src="/images/agent-1.png" alt="Books API screenshot" width="600">
+
+# Exercise 3: Your first tool
+
+# screenshots - Memory 
+<img src="/images/agent-2.png" alt="Books API screenshot" width="600">
+
+
+1. Question: Which questions made the agent use the weather tool, and which didn't? Nobody told the agent when to use the tool. How did it decide?
+
+The agent utilized the weather tool for questions requiring current weather information, such as "Should I bring an umbrella today?" and "Do I need a jacket if I go out tonight?" However, for straightforward calculations like "What is 12 times 7?", the agent independently provided the answer. The AI Agent made decisions on tool usage based on the content and context of each question.
+
+2. Question: This is the difference between an agent and the automation from Exercise 1. Explain it using what you saw in the logs.
+
+In Exercise 1, automation adhered to a predefined sequence of programmed actions. Conversely, in Exercise 3, the AI Agent demonstrated the ability to make decisions on tool usage based on user requests, utilizing the weather tool for relevant queries while omitting it for mathematical ones. This illustrates the distinction between AI Agents, which can adapt to needs, and traditional automation, which relies strictly on preset instructions.
+
+3. Question: Read the recap about MCP again. In this exercise, the weather tool only works inside n8n. What would change if OpenWeatherMap offered an MCP server instead? Name one advantage.
+
+OpenWeatherMap providing an MCP server would allow various AI applications to connect via a standard protocol, facilitating reuse of the weather tool across different platforms without the need for individual integrations.
+
+# Exercise 4: Build your own tool with an HTTP request
+
+4. Question: Explain API, HTTP request and function in your own words. Use the vending machine from the video, and one example from your own Express API.
+
+In my Express API, for example, GET /items is an endpoint that retrieves a list of items from the server.  When I send a GET request to /items using postman, I am making an HTTP request to the API.
+
+5. Question: What happened to your agent's answer when you changed the tool's description to something vague, like tool ? Try it, then change it back.
+
+Changing the tool description to a vague term like "tool" reduced the AI Agent's reliability in selecting the correct tool, leading to instances where it failed to recommend the air quality tool when asked about exercising outdoors. A clear description improved the agent's understanding and accuracy in its use.
+
+# Exercise 5: Write a real prompt
+
+
+# Personal Training Coach
+
+**Role:** personal training coach.
+
+**Task:** Help me to decide whether to exercise outdoors or indoors based on the weather and air quality.
+
+**Input:** You receive questions about physical activities and exercises.
+**Tools:**
+- Use **Get weather** to check current weather conditions.
+- Use **Get air quality** to check pollution levels.
+- Use both tools when the user asks whether it is a good idea to exercise outside.
+
+**Constraints:**
+- Give practical and safe recommendations.
+- If conditions are poor, suggest exercising indoors.
+- Keep the advice simple and easy to understand.
+
+**Output:** Give a clear recommendation, explain the main reasons, and suggest suitable clothing or an alternative activity when useful.
+
+1. Question: Compare the answers from the bad prompt and the structured prompt. Give two concrete differences.
+
+The bad prompt gave more general answers and did no clearly explaintions.  The structured prompt gave more specific exercise recommendations and used tools effectively.
+
+2. Question: Which of the six parts made the biggest difference for your agent, and why?
+
+Because it clarified when the agent should use the weather and air quality tools to make better recommendations, the Tools section had the biggest impact.
+
+3. Question: Your prompt is always read by the agent, on every message. A skill is only read when a task needs it. Imagine your agent could do ten different jobs, each with a long set of rules. Why would skills
+be better than one huge prompt?
+
+Because the agent only reads the instructions required for a specific task, so skills are better.
+
+# Exercise 6: Break it on purpose
+
+
+| What I broke | Which node failed | Error message | What the message told me |
+|---|---|---|---|
+| Invaild OpenWeatherMap API key | Get weather | `401 Unauthorized` |  Invalid API key. Please see https://openweathermap.org/faq#error401 for more info. |
+| city in a wrong format | Get weather | `City not found` | city not found |
+| Make a typo | Get air quality | `404 Not Found` | The API URL was incorrect. |
+
+
+1. Question: One of your errors may not have stopped the workflow. Instead, the agent just gave a strange or wrong answer. Why is that kind of error more dangerous than a red error message?
+
+Because the workflow may continue to provide an incorrect answer without indicating an obvious error. I might believe the wrong information without realising it.
+
+2. Question: You learned to read error reports in the Sentry week. What is similar about finding errors in n8n, and what is different?
+
+Both help me find errors. In n8n, I inspect workflow executions and failed nodes. In Sentry, I inspect reported application errors, stack traces, and events.
+
