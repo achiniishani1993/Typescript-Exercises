@@ -32,7 +32,12 @@ CREATE TABLE authors (
     id SERIAL PRIMARY KEY,
     name VARCHAR(255) NOT NULL
 );
-
+INSERT INTO authors (name)
+VALUES
+('J.R.R. Tolkien'),
+('George Orwell'),
+('Astrid Lindgren'),
+('Suzanne Collins');
 ALTER TABLE books
 ADD COLUMN author_id INTEGER REFERENCES authors(id);
 

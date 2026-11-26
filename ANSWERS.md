@@ -508,3 +508,100 @@ Because the workflow may continue to provide an incorrect answer without indicat
 
 Both help me find errors. In n8n, I inspect workflow executions and failed nodes. In Sentry, I inspect reported application errors, stack traces, and events.
 
+# Week 13 – A React Frontend for Your Library API
+
+1. Question: Your project now has two package.json What would go wrong if you installed React in the API's files: one for the API and one for the client. Why?
+package.json ?
+
+One is for the API (backend) and one is for the client (frontend). Installing React in the API would add unnecessary dependencies because React is only needed for the frontend.
+
+
+
+2. Question: What does Vite do for you while you run npm run dev ? Try changing a text in App.tsx and saving. What happens in the browser?
+
+Vite starts a development server and automatically updates the browser
+
+## Exercise 2: Fetch the books and fix CORS
+
+# screenshots - cross error
+<img src="/images/front1.png" alt="Books API screenshot" width="600">
+
+# screenshots - 
+<img src="/images/font2.png" alt="Books API screenshot" width="600">
+
+
+1. Question: In your own words: what is CORS, and why did the browser block the request? Why did the same request work fine in Postman?
+
+CORS stands for Cross-Origin Resource Sharing. It is a security mechanism used by web browsers to control which websites are allowed to access resources from another origin.
+
+The browser blocked the request because my frontend runs on http://localhost:5174 and my API runs on http://localhost:3000. These are different origins because they use different ports. The API had not explicitly allowed requests from the frontend.
+
+The request worked in Postman because Postman does not enforce the browser's CORS security policy. CORS is a restriction enforced by browsers, not by Postman.
+
+
+2. Question: Why do we write origin: "http://localhost:5173" instead of allowing every origin? What would you have to change when the frontend is put online?
+
+It is the address of our frontend during development. This allows only that origin to access the API through the browser.
+
+Allowing every origin could create unnecessary security risks because websites that we do not trust could also make requests to our API.
+
+## Exercise 3: Show the books on the page
+
+1. Question: Why does React need a key index, especially once you can delete books?
+on every item in a list? Why is book.id a better key than the
+
+Keys help React understand which items have been added, removed or changed when the component updates. The book's ID is better than the index because every book has a unique and stable ID
+
+2. Question: Explain in your own words what useState and useEffect do in this component. What would happen if you removed the empty array [] from useEffect ?
+
+useState is used to store and manage data in a React component. In this component, I use it to store the books and authors received from the API. 
+
+useEffect is used to run code after a component renders. I use it to fetch the books and authors from the API when the component first loads.
+
+If I removed the empty dependency array from useEffect, the effect would run after every render. The empty array makes the effect run only when the component first mounts (with the exception of React StrictMode's extra development check).
+
+## Exercise 4: Add a book with POST
+
+# screenshots 
+<img src="/images/font3.png" alt="Books API screenshot" width="600">
+
+1. Question: What does event.preventDefault() do? Remove it and test. What happens, and why?
+it stops the browser from performing the default action when a form is submitted.
+
+If I remove it, the browser performs its normal form submission behavior, which reloads the page. This interrupts the normal React submission flow and can cause the form data to be lost.
+
+
+
+2. Question: Why does the dropdown use the author's wrong if the user typed the author_id by hand? id as value and not the name? What could go
+
+The dropdown uses the author's ID because the database uses that ID to identify and connect a book to its author. The author ID is unique, while names are not necessarily unique.
+
+If the user typed the author ID manually, they could enter an ID that does not exist in the database or accidentally select the wrong author. 
+
+3. Question: Your book rules now live in two places: src/schemas.ts in the API and
+client/src/schemas.ts in the client. What could go wrong when someone changes one and forgets the other? Can you think of a way to keep them in one place?
+
+If someone changes the validation rules in the API but forgets to update the client schema, the frontend and backend could validate the same information differently. One solution would be to move the shared validation schema into a separate shared package or folder that both the frontend and backend import.
+
+
+## Exercise 5: Delete a book with DELETE
+
+1. Question: Explain what books.filter((book) => book.id !== id) does, step by step. Why do we make a new array instead of removing the book from the old one?
+
+The filter() method creates a new array from the books array by excluding the book with the matching ID intended for deletion. This method adheres to React's principle of immutability, allowing for accurate change detection and updates within components.
+
+
+2. Question: What happened when you deleted a book with a loan, and why? What should the user see on the page in that case?
+
+A book linked to a loan cannot be deleted due to a foreign key constraint in the database, which would leave the loan referencing a non-existent book. Users should receive an error message indicating this issue, and the book should remain visible in the list as the deletion attempt was unsuccessful.
+
+## Exercise 6: Edit a book with PUT
+
+1. Question: What's the difference between PUT and PATCH ? What happens with PUT if the client forgets to send genre ? And with PATCH ?
+
+PUT - replaces the resource and expects all required fields. - returns 400 Bad Request because genre is required. 
+PATCH- updates only the fields included in the request.- The update can succeed.
+
+2. Question: Why does the edit form fit where PATCH would fit better?
+
+The edit form contains all the book's fields, so it sends the complete updated book. That matches PUT's purpose.

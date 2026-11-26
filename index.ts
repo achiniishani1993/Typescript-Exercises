@@ -1,4 +1,5 @@
 import "./instrument.ts";
+import cors from "cors";
 import { reportError } from "./src/utils/reportError.ts";
 import express from "express";
 import pool from "./db.ts";
@@ -49,6 +50,10 @@ const app = express();
 
 app.use(express.json());
 app.use(express.static("public"));
+
+app.use(cors({
+  origin: "http://localhost:5174"
+}));
 
 const PORT = 3000;
 
