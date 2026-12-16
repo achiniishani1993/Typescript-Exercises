@@ -632,3 +632,10 @@ a test fails?
 
 The Playwright HTML report presents all executed tests, indicating which passed or failed, alongside the duration of each test. In the case of a failure, the report aids in debugging by displaying the error message, expected result, and actual result.
 
+4. Question: Which status code did you get for the product that does not exist? Is this the code you
+expected? Why?
+
+Status code: 404
+
+HTTP 404 means that the requested resource could not be found. In this case, the product with the ID "does-not-exist" does not exist.
+
