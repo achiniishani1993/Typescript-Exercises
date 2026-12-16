@@ -624,3 +624,11 @@ Three product fields:
 
 The website gets its product data from the API. Both use the same backend and database, so the products displayed on the website come from the API.
 
+3. Question: Run npx playwright show-report . What do you see? How can this report help you when
+a test fails?
+
+# screenshots - show-report
+<img src="/images/show-report.png" alt="Books API screenshot" width="600">
+
+The Playwright HTML report presents all executed tests, indicating which passed or failed, alongside the duration of each test. In the case of a failure, the report aids in debugging by displaying the error message, expected result, and actual result.
+
