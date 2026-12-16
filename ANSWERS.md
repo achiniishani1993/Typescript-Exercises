@@ -639,3 +639,8 @@ Status code: 404
 
 HTTP 404 means that the requested resource could not be found. In this case, the product with the ID "does-not-exist" does not exist.
 
+5. Question: Why is it important to test the wrong password and the missing token too, not only the
+happy path?
+
+Ensuring API security is crucial for protecting customer information. Negative tests, such as checking incorrect passwords and the absence of tokens, are essential to confirm that unauthorized users cannot access protected data and that the authentication process functions correctly.
+
