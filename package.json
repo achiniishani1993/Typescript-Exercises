@@ -4,7 +4,6 @@
   "description": "",
   "main": "index.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1",
     "dev": "nodemon --exec tsx index.ts",
     "lint": "eslint .",
     "sonar": "dotenv -- npx @sonar/scan"
@@ -24,6 +23,7 @@
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
+    "@playwright/test": "^1.66.0",
     "@sonar/scan": "^5.1.0",
     "@types/cors": "^2.8.19",
     "@types/express": "^5.0.6",
