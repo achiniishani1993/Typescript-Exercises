@@ -64,3 +64,46 @@ test("Check status for a product that does not exist", async ({ request }) => {
 
   expect(res.status()).toBe(404);
 });
+
+
+// exercise 5 Pages of products
+
+test("GET /products?page=2 returns page 2", async ({ request }) => {
+  const res = await request.get("/products", {
+    params: {
+      page: 2,
+    },
+  });
+
+  const body = await res.json();
+
+  expect(res.status()).toBe(200);
+  expect(body.current_page).toBe(2);
+});
+
+
+
+test("Page 1 and page 2 contain different products", async ({ request }) => {
+  // page 1
+  const page1Res = await request.get("/products", {
+    params: {
+      page: 1,
+    },
+  });
+
+  const page1Body = await page1Res.json();
+
+  // page 2
+  const page2Res = await request.get("/products", {
+    params: {
+      page: 2,
+    },
+  });
+
+  const page2Body = await page2Res.json();
+
+ 
+  const page1Ids = page1Body.data.map(product => product.id);
+  const page2Ids = page2Body.data.map(product => product.id);
+  expect(page1Ids).not.toEqual(page2Ids);
+});

@@ -644,3 +644,7 @@ happy path?
 
 Ensuring API security is crucial for protecting customer information. Negative tests, such as checking incorrect passwords and the absence of tokens, are essential to confirm that unauthorized users cannot access protected data and that the authentication process functions correctly.
 
+6. Question: Why does an API split a long list into pages?
+
+An API segments long lists into pages, enhancing performance by reducing data transmission per request. This approach accelerates the API, lessens server load, and conserves bandwidth, while also facilitating user navigation through extensive product listings.
+
