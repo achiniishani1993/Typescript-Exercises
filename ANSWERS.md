@@ -605,3 +605,22 @@ PATCH- updates only the fields included in the request.- The update can succeed.
 2. Question: Why does the edit form fit where PATCH would fit better?
 
 The edit form contains all the book's fields, so it sends the complete updated book. That matches PUT's purpose.
+
+
+# Week 15 Playwright
+
+1. Question: Write down the URL of the products endpoint and three fields that every product has.
+
+
+https://api.practicesoftwaretesting.com/products
+
+Three product fields:
+
+* id
+* name
+* description
+
+2. Question 2: The website and the API show the same products. Why?
+
+The website gets its product data from the API. Both use the same backend and database, so the products displayed on the website come from the API.
+
